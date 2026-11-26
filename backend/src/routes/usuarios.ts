@@ -1,9 +1,9 @@
 import { Router } from 'express'
 import bcrypt from 'bcrypt'
-import { prisma } from '../lib/prisma'
-import { verificaToken } from '../middlewares/verificaToken'
-import { verificaPerfil } from '../middlewares/verificaPerfil'
-import { atualizacaoUsuarioSchema, cadastroUsuarioSchema, erroValidacao, textoParam } from '../schemas/validacoes'
+import { prisma } from '../lib/prisma.js'
+import { verificaToken } from '../middlewares/verificaToken.js'
+import { verificaPerfil } from '../middlewares/verificaPerfil.js'
+import { atualizacaoUsuarioSchema, cadastroUsuarioSchema, erroValidacao, textoParam } from '../schemas/validacoes.js'
 
 const router = Router()
 

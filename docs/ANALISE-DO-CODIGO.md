@@ -17,7 +17,7 @@ flowchart LR
 - **Banco** (PostgreSQL via Prisma): 4 tabelas (`usuarios`, `clientes`, `projetos`, `tarefas`).
 - **Gemini**: chamado só pelo back-end, com a chave guardada no `.env` (a chave nunca vai para o navegador).
 
-Números: ~2.000 linhas no back-end, ~3.800 no front-end, ~700 de testes de API, 26 rotas e 49 testes automatizados.
+Números: ~2.000 linhas no back-end, ~3.800 no front-end, ~700 de testes de API, 26 rotas e 51 testes automatizados.
 
 ## 2. Back-end: destaques
 
@@ -32,6 +32,7 @@ Números: ~2.000 linhas no back-end, ~3.800 no front-end, ~700 de testes de API,
 | Login social seguro | `routes/auth.ts`, `services/googleAuth.ts` | O ID Token é validado no servidor (assinatura, `aud`, `iss`, `exp`) e só e-mails verificados entram; a conta Google é vinculada a um cadastro existente pelo e-mail |
 | Privacidade de dados gerenciais | `routes/usuarios.ts`, `routes/projetos.ts` | O valor/hora da equipe (dado salarial) não é enviado a colaboradores |
 | Fuso horário tratado | `utils/datas.ts` | "Hoje" é calculado no fuso de Brasília; datas sem hora não "voltam um dia" no navegador |
+| Pronto para a Vercel | `app.ts`, `vercel.json`, `scripts/preparar-banco.mjs` | O app é exportado (`export default`) para virar função serverless; os imports têm extensão `.js`, que o Node do servidor exige (o `tsconfig` com `NodeNext` acusa um esquecimento); o build aplica as migrations e só preenche o banco quando ele está vazio; a rota `/saude` ajuda a conferir o deploy |
 
 ## 3. Front-end: destaques
 
@@ -70,5 +71,6 @@ Números: ~2.000 linhas no back-end, ~3.800 no front-end, ~700 de testes de API,
 **Onde foi preciso cuidado**
 
 - O teste E2E escrito pela IA tinha erros na primeira versão: teste também precisa ser revisado.
+- O código rodava no computador, mas **quebraria na Vercel** (imports sem extensão, aceitos pelo `tsx` e recusados pelo Node no servidor). "Funciona na minha máquina" não basta: por isso o build da Vercel foi simulado antes da publicação.
 - A IA não tem acesso às contas e chaves pessoais: a parte de credenciais, deploy e teste real das integrações fica com o desenvolvedor.
 - O código gerado é grande: para apresentar e manter o projeto, é preciso **entender** o que foi feito (por isso esta análise e os comentários no código).

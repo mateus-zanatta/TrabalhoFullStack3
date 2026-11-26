@@ -10,11 +10,11 @@ Rodam contra um banco PostgreSQL **separado** (`gestao_ti_test`). O Gemini e o G
 cd backend && npm test
 ```
 
-**Resultado: 4 arquivos, 49 testes, todos passando.**
+**Resultado: 4 arquivos, 51 testes, todos passando.**
 
 | Arquivo | Testes | O que verifica |
 |---|---|---|
-| `tests/api.test.ts` | 29 | cadastro e login, senha forte, e-mail duplicado, token obrigatório/inválido, perfis de acesso (403), usuário desativado perde o acesso na hora, CNPJ, datas do projeto, gerente com perfil correto, exclusão bloqueada de cliente com projetos, cálculo de progresso/custo/atraso, colaborador só altera e só vê o que é dele, valor/hora escondido do colaborador, IA sem chave (regras locais), tarefas em lote, relatório executivo e dashboard |
+| `tests/api.test.ts` | 31 | cadastro e login, senha forte, e-mail duplicado, token obrigatório/inválido, perfis de acesso (403), usuário desativado perde o acesso na hora, CNPJ, datas do projeto, gerente com perfil correto, exclusão bloqueada de cliente com projetos, cálculo de progresso/custo/atraso, colaborador só altera e só vê o que é dele, valor/hora escondido do colaborador, IA sem chave (regras locais), tarefas em lote, relatório executivo, dashboard e a rota de diagnóstico do deploy (`/saude`) |
 | `tests/iaService.test.ts` | 8 | integração com o Gemini (SDK simulado): pedido em JSON com schema e sem `temperature`, normalização da resposta, troca de modelo quando o modelo não existe (404), modelo configurado em `GEMINI_MODEL`, limite de uso (429), chave inválida (400), JSON inválido e ausência de chave |
 | `tests/authGoogle.test.ts` | 6 | login social: cria usuário no 1º acesso (sem senha, como colaborador), reconhece no 2º acesso, vincula a conta Google a um cadastro existente, recusa token inválido e e-mail não verificado |
 | `tests/utils.test.ts` | 6 | fuso horário de Brasília, datas sem "voltar um dia", cálculo dos indicadores do projeto |
@@ -61,6 +61,22 @@ O único erro no console do navegador é um **HTTP 401 esperado**: vem da etapa 
   nos temas claro e escuro, contra as cores reais de fundo do sistema: todas as verificações passaram.
 - **Revisão visual** das 12 capturas de tela (desktop claro/escuro e celular).
 
+### Build da Vercel simulado no computador
+
+Antes de publicar, o build foi executado aqui com a própria ferramenta da Vercel (`vercel build`), num banco PostgreSQL vazio,
+como seria o primeiro deploy. Depois, a função gerada foi iniciada com o Node puro, igual ao servidor da Vercel.
+
+| Verificação | Resultado |
+|---|---|
+| Build do back-end (preset Express) | OK: a Vercel usou o `src/app.ts` (o `export default app`) como função |
+| Migrations e seed no primeiro deploy | OK: tabelas criadas e 10 usuários, 8 clientes, 14 projetos e 87 tarefas |
+| Segundo deploy (banco já com dados) | OK: "No pending migrations" e "Seed ignorado", nada foi apagado |
+| Deploy sem banco conectado | OK: aviso no log e o deploy continua |
+| Banco com senha errada | OK: o build para com a mensagem "não foi possível preparar o banco" |
+| Função gerada: `/saude`, login (bcrypt + JWT), dashboard, análise de risco, CORS e rota inexistente (404) | OK |
+| Prisma e bcrypt (partes nativas) dentro da função | OK: os dois arquivos binários foram incluídos |
+| Build do front-end (preset Vite) | OK: rotas do React redirecionadas ao `index.html` e `VITE_API_URL` gravada no build |
+
 ## 4. O que funcionou corretamente
 
 | Recurso | Situação |
@@ -91,6 +107,7 @@ O único erro no console do navegador é um **HTTP 401 esperado**: vem da etapa 
 | 9 | Os dados do seed ficaram **irreais** (20 de 41 tarefas atrasadas e nenhuma entrega no mês atual) | Análise dos números do dashboard | Seed recalibrado |
 | 10 | As regras locais (sem IA) criaram a tarefa "Desenvolvimento do back-end (Java, **Angular**, Oracle)", mas Angular é front-end | Revisão da captura | Títulos neutros no modelo padrão. Mostra bem a diferença entre um modelo fixo e uma IA que entende o contexto |
 | 11 | A lista de projetos começava por um projeto **cancelado** | Revisão da captura no celular | Ordenação por situação: em andamento primeiro |
+| 12 | Na Vercel, a API **quebraria ao iniciar**: os imports não tinham extensão (`./routes/login`). O `tsx` aceita isso no computador, mas o Node no servidor exige `./routes/login.js` | Documentação da Vercel (ela compila arquivo por arquivo, sem empacotar) e build simulado: com um import sem extensão, a função falha com `ERR_MODULE_NOT_FOUND` | Extensão `.js` em todos os imports e `tsconfig` com `NodeNext`, para o próprio typecheck acusar um import esquecido |
 
 Ajustes visuais menores feitos depois de olhar as capturas: barras da lista de orçamento desalinhadas (cada linha tinha
 a própria grade), datas quebrando linha no card "Prazo" e nomes de clientes quebrando no eixo do gráfico.
@@ -101,6 +118,6 @@ a própria grade), datas quebrando linha no card "Prazo" e nomes de clientes que
 |---|---|---|
 | Resposta real do Gemini (com chave válida) | Depende da sua chave pessoal do Google AI Studio | Coloque `GEMINI_API_KEY` no `backend/.env`, reinicie a API e clique em "Analisar risco": o selo deve mostrar "Gerado pelo Gemini" |
 | Login com Google de ponta a ponta | Depende do seu Client ID no Google Cloud | Configure `GOOGLE_CLIENT_ID` e `VITE_GOOGLE_CLIENT_ID` e inclua `http://localhost:5173` nas "Origens JavaScript autorizadas" |
-| Deploy (Render, Vercel, Neon) | Depende das suas contas | Siga o [DEPLOY.md](DEPLOY.md) |
+| Publicação real na Vercel e no Neon | Depende da sua conta na Vercel | O build foi simulado no computador (seção 3). Para publicar, siga o [DEPLOY.md](DEPLOY.md) e confira o endereço `/saude` da API |
 | Recuperação de senha por e-mail (Mailtrap) | Não foi implementada | Sugestão de evolução |
 | Carga (muitos usuários ao mesmo tempo) | Fora do escopo | — |

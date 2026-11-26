@@ -1,8 +1,8 @@
 import { Router } from 'express'
 import type { Prisma } from '@prisma/client'
-import { prisma } from '../lib/prisma'
-import { verificaToken } from '../middlewares/verificaToken'
-import { verificaPerfil } from '../middlewares/verificaPerfil'
+import { prisma } from '../lib/prisma.js'
+import { verificaToken } from '../middlewares/verificaToken.js'
+import { verificaPerfil } from '../middlewares/verificaPerfil.js'
 import {
   andamentoTarefaSchema,
   erroValidacao,
@@ -10,7 +10,7 @@ import {
   idNumerico,
   loteTarefasSchema,
   tarefaSchema,
-} from '../schemas/validacoes'
+} from '../schemas/validacoes.js'
 
 const router = Router()
 router.use(verificaToken)

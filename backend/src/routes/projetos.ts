@@ -1,12 +1,12 @@
 import { Router } from 'express'
 import type { Prisma } from '@prisma/client'
-import { prisma } from '../lib/prisma'
-import { verificaToken } from '../middlewares/verificaToken'
-import { verificaPerfil } from '../middlewares/verificaPerfil'
-import { erroValidacao, filtroProjetosSchema, idNumerico, projetoSchema } from '../schemas/validacoes'
-import { analisarRiscoProjeto, sugerirTarefas, type DadosProjetoIA } from '../services/iaService'
-import { calcularMetricasProjeto } from '../utils/metricas'
-import { hojeBrasil } from '../utils/datas'
+import { prisma } from '../lib/prisma.js'
+import { verificaToken } from '../middlewares/verificaToken.js'
+import { verificaPerfil } from '../middlewares/verificaPerfil.js'
+import { erroValidacao, filtroProjetosSchema, idNumerico, projetoSchema } from '../schemas/validacoes.js'
+import { analisarRiscoProjeto, sugerirTarefas, type DadosProjetoIA } from '../services/iaService.js'
+import { calcularMetricasProjeto } from '../utils/metricas.js'
+import { hojeBrasil } from '../utils/datas.js'
 
 const router = Router()
 router.use(verificaToken)

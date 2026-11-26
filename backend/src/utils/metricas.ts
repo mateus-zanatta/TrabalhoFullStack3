@@ -1,5 +1,5 @@
 import type { Prioridade, StatusProjeto, StatusTarefa } from '@prisma/client'
-import { diferencaEmDias, hojeBrasil } from './datas'
+import { diferencaEmDias, hojeBrasil } from './datas.js'
 
 type ValorDecimal = { toString(): string } | number | string
 

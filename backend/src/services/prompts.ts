@@ -1,8 +1,8 @@
 // Prompts enviados ao Google Gemini pela aplicação.
 // Ficam separados do código de integração para facilitar a leitura e ajustes.
 
-import { formatarData } from '../utils/datas'
-import type { MetricasProjeto } from '../utils/metricas'
+import { formatarData } from '../utils/datas.js'
+import type { MetricasProjeto } from '../utils/metricas.js'
 
 const moeda = (valor: number) =>
   valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })

@@ -17,7 +17,7 @@ import {
   normalizarTarefas,
   sugerirTarefas,
   type DadosProjetoIA,
-} from '../src/services/iaService'
+} from '../src/services/iaService.js'
 
 const dados: DadosProjetoIA = {
   nome: 'App de Agendamento',

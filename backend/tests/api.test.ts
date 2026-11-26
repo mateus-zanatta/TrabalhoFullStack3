@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import request from 'supertest'
-import { app } from '../src/app'
-import { prisma } from '../src/lib/prisma'
-import { auth, criarUsuario, limparBanco, login } from './helpers'
+import { app } from '../src/app.js'
+import { prisma } from '../src/lib/prisma.js'
+import { auth, criarUsuario, limparBanco, login } from './helpers.js'
 
 let tokenAdmin: string
 let tokenGerente: string
@@ -326,5 +326,30 @@ describe('Dashboard', () => {
     expect(somaStatus).toBe(totalTarefas)
     expect(r.body.concluidasPorMes).toHaveLength(6)
     expect(r.body.orcamentoVsCusto[0]).toHaveProperty('orcamento')
+  })
+})
+
+describe('Diagnóstico do deploy (GET /saude)', () => {
+  it('informa banco conectado e configurações presentes, sem mostrar as chaves', async () => {
+    const r = await request(app).get('/saude')
+    expect(r.status).toBe(200)
+    expect(r.body.status).toBe('ok')
+    expect(r.body.banco).toBe('conectado')
+    expect(r.body.usuarios).toBeGreaterThan(0)
+    expect(r.body.jwt).toBe('configurado')
+    expect(r.body.frontEndsLiberados).toEqual(['http://localhost:5173'])
+    expect(JSON.stringify(r.body)).not.toContain(process.env.JWT_KEY)
+  })
+
+  it('avisa quando falta a JWT_KEY', async () => {
+    const chave = process.env.JWT_KEY
+    delete process.env.JWT_KEY
+    try {
+      const r = await request(app).get('/saude')
+      expect(r.status).toBe(503)
+      expect(r.body.jwt).toBe('faltando a variável JWT_KEY')
+    } finally {
+      process.env.JWT_KEY = chave
+    }
   })
 })

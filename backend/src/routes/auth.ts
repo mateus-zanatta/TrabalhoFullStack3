@@ -1,8 +1,8 @@
 import { Router } from 'express'
 import { z } from 'zod'
-import { prisma } from '../lib/prisma'
-import { loginGoogleConfigurado, verificarTokenGoogle, type DadosGoogle } from '../services/googleAuth'
-import { montaRespostaLogin } from '../utils/token'
+import { prisma } from '../lib/prisma.js'
+import { loginGoogleConfigurado, verificarTokenGoogle, type DadosGoogle } from '../services/googleAuth.js'
+import { montaRespostaLogin } from '../utils/token.js'
 
 const router = Router()
 

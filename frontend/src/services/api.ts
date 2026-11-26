@@ -36,7 +36,7 @@ export async function api<T>(caminho: string, metodo: Metodo = 'GET', corpo?: un
     })
   } catch {
     throw new ErroApi(
-      'Não foi possível conectar à API. Verifique se o back-end está rodando (no Render gratuito, o primeiro acesso pode levar até 1 minuto).',
+      'Não foi possível conectar à API. Confira se o back-end está no ar, se VITE_API_URL aponta para ele e se o endereço deste site está em FRONTEND_URL.',
       0,
     )
   }

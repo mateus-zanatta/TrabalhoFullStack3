@@ -3,14 +3,14 @@ import request from 'supertest'
 
 // Simula a validação do ID Token do Google (nenhuma chamada real ao Google)
 const { verificarTokenGoogle } = vi.hoisted(() => ({ verificarTokenGoogle: vi.fn() }))
-vi.mock('../src/services/googleAuth', () => ({
+vi.mock('../src/services/googleAuth.js', () => ({
   verificarTokenGoogle,
   loginGoogleConfigurado: () => true,
 }))
 
-import { app } from '../src/app'
-import { prisma } from '../src/lib/prisma'
-import { auth, criarUsuario, limparBanco } from './helpers'
+import { app } from '../src/app.js'
+import { prisma } from '../src/lib/prisma.js'
+import { auth, criarUsuario, limparBanco } from './helpers.js'
 
 const credencial = 'x'.repeat(40)
 

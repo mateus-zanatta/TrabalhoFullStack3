@@ -1,8 +1,8 @@
 import { Router } from 'express'
 import bcrypt from 'bcrypt'
 import { z } from 'zod'
-import { prisma } from '../lib/prisma'
-import { montaRespostaLogin } from '../utils/token'
+import { prisma } from '../lib/prisma.js'
+import { montaRespostaLogin } from '../utils/token.js'
 
 const router = Router()
 

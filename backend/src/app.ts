@@ -1,16 +1,18 @@
 import express from 'express'
 import cors from 'cors'
+import { Prisma } from '@prisma/client'
 
-import routesLogin from './routes/login'
-import routesAuth from './routes/auth'
-import routesUsuarios from './routes/usuarios'
-import routesClientes from './routes/clientes'
-import routesProjetos from './routes/projetos'
-import routesTarefas from './routes/tarefas'
-import routesDashboard from './routes/dashboard'
-import { tratarErros } from './middlewares/tratarErros'
-import { geminiConfigurado } from './services/iaService'
-import { loginGoogleConfigurado } from './services/googleAuth'
+import { prisma } from './lib/prisma.js'
+import routesLogin from './routes/login.js'
+import routesAuth from './routes/auth.js'
+import routesUsuarios from './routes/usuarios.js'
+import routesClientes from './routes/clientes.js'
+import routesProjetos from './routes/projetos.js'
+import routesTarefas from './routes/tarefas.js'
+import routesDashboard from './routes/dashboard.js'
+import { tratarErros } from './middlewares/tratarErros.js'
+import { geminiConfigurado } from './services/iaService.js'
+import { loginGoogleConfigurado } from './services/googleAuth.js'
 
 export const app = express()
 
@@ -33,6 +35,34 @@ app.get('/', (_req, res) => {
   })
 })
 
+// Diagnóstico do deploy: diz se o banco responde e quais configurações existem.
+// Mostra só "configurado" ou o que falta, nunca o valor das chaves.
+app.get('/saude', async (_req, res) => {
+  let banco: string
+  let usuarios = 0
+  try {
+    usuarios = await prisma.usuario.count()
+    banco = usuarios ? 'conectado' : 'conectado, mas vazio (rode o seed)'
+  } catch (erro) {
+    banco =
+      erro instanceof Prisma.PrismaClientKnownRequestError && erro.code === 'P2021'
+        ? 'conectado, mas sem tabelas (as migrations não rodaram)'
+        : 'sem conexão (confira a variável DATABASE_URL)'
+  }
+  const jwtConfigurado = Boolean(process.env.JWT_KEY?.trim())
+  const tudoCerto = banco === 'conectado' && jwtConfigurado
+
+  res.status(tudoCerto ? 200 : 503).json({
+    status: tudoCerto ? 'ok' : 'atenção',
+    banco,
+    usuarios,
+    jwt: jwtConfigurado ? 'configurado' : 'faltando a variável JWT_KEY',
+    ia: geminiConfigurado() ? 'gemini' : 'regras locais (sem GEMINI_API_KEY)',
+    loginGoogle: loginGoogleConfigurado() ? 'configurado' : 'desligado (sem GOOGLE_CLIENT_ID)',
+    frontEndsLiberados: origens.length ? origens : 'todos (FRONTEND_URL vazia)',
+  })
+})
+
 app.use('/login', routesLogin)
 app.use('/auth', routesAuth)
 app.use('/usuarios', routesUsuarios)
@@ -46,3 +76,8 @@ app.use((_req, res) => {
 })
 
 app.use(tratarErros)
+
+// A Vercel procura um arquivo como src/app.ts com "export default" do app e
+// transforma a API em uma função serverless (não usa app.listen).
+// No computador, quem liga o servidor é o src/server.ts.
+export default app

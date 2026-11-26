@@ -1,8 +1,8 @@
 import request from 'supertest'
 import bcrypt from 'bcrypt'
 import type { Perfil } from '@prisma/client'
-import { app } from '../src/app'
-import { prisma } from '../src/lib/prisma'
+import { app } from '../src/app.js'
+import { prisma } from '../src/lib/prisma.js'
 
 export async function limparBanco() {
   await prisma.tarefa.deleteMany()

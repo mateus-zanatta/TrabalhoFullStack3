@@ -31,7 +31,7 @@ A diferença entre as duas é importante para a apresentação:
 
 ### Observação sobre os prompts
 
-Foram **dois prompts curtos**. O "segredo" não estava no texto do prompt, e sim no **contexto**: os PDFs das aulas
+Para construir a aplicação, foram **dois prompts curtos**. O "segredo" não estava no texto do prompt, e sim no **contexto**: os PDFs das aulas
 disseram à IA quais tecnologias usar (Express, Prisma, React, Zustand, Recharts, Gemini, Google OAuth, Render, Vercel)
 e até os padrões de código do professor (ex.: `responseSchema` no Gemini, rota `auth/google`, `postinstall: prisma generate`).
 
@@ -39,7 +39,7 @@ Se você continuar evoluindo o projeto com a IA, registre aqui os novos prompts:
 
 | Nº | Prompt | Resultado |
 |---|---|---|
-| 3 | | |
+| 3 | "preciso subir para o vercel" | A IA leu a documentação da Vercel e do Neon e adaptou o back-end para rodar como função serverless (`export default app`, imports com `.js`, build que aplica as migrations e só faz o seed no banco vazio, rota `/saude`). Depois simulou o build da Vercel no computador, rodou a função gerada e escreveu o passo a passo do [DEPLOY.md](DEPLOY.md) |
 | 4 | | |
 
 ## 3. Como a IA organizou o trabalho
@@ -75,15 +75,15 @@ Decisões que a IA tomou sozinha (e justificou):
 | Back-end | ~2.000 linhas de TypeScript, 26 rotas, 4 tabelas, 3 perfis de acesso |
 | Front-end | ~3.800 linhas, 8 telas, dashboard com 6 visualizações e KPIs |
 | Dados de exemplo (gerados por IA) | 10 usuários, 8 clientes, 14 projetos, 87 tarefas, com cenários realistas (projetos atrasados, orçamento estourado, entregas por mês) |
-| Testes da API | 49 testes automatizados, todos passando |
+| Testes da API | 51 testes automatizados, todos passando |
 | Teste no navegador (E2E) | 20 etapas, todas passando, com 12 capturas de tela |
-| Problemas encontrados | 11 problemas reais, todos resolvidos (ver [TESTES.md](TESTES.md)) |
+| Problemas encontrados | 12 problemas reais, todos resolvidos (ver [TESTES.md](TESTES.md)) |
 
 O que a IA **não** conseguiu fazer sozinha (precisa de uma pessoa):
 
-- criar as contas e chaves pessoais (Google AI Studio, Google Cloud, Neon, Render, Vercel);
+- criar as contas e chaves pessoais (Google AI Studio, Google Cloud e Vercel, que cria o banco no Neon);
 - testar o Gemini de verdade e o login com Google de ponta a ponta, que dependem dessas chaves;
-- publicar o sistema na internet (deploy), que também depende das contas.
+- clicar em "Deploy" na conta da Vercel: o código está pronto e o build foi simulado, mas a publicação acontece na conta do desenvolvedor (passo a passo no [DEPLOY.md](DEPLOY.md)).
 
 ## 5. Prompts que a aplicação envia ao Gemini
 

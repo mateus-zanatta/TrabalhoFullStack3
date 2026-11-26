@@ -13,7 +13,7 @@ Trabalho da disciplina **Programação Full Stack** (Análise e Desenvolvimento 
 | [docs/PROMPTS.md](docs/PROMPTS.md) | IAs utilizadas, prompts informados e resultados obtidos |
 | [docs/ANALISE-DO-CODIGO.md](docs/ANALISE-DO-CODIGO.md) | Arquitetura, pontos fortes e pontos de melhoria do código |
 | [docs/TESTES.md](docs/TESTES.md) | Testes executados, o que funcionou e problemas encontrados |
-| [docs/DEPLOY.md](docs/DEPLOY.md) | Publicação no Neon + Render + Vercel (e alternativa na Azure) |
+| [docs/DEPLOY.md](docs/DEPLOY.md) | Publicação na Vercel (API e front-end) com banco Neon, passo a passo, e alternativas no Render e na Azure |
 
 ## Funcionalidades
 
@@ -44,7 +44,7 @@ Trabalho da disciplina **Programação Full Stack** (Análise e Desenvolvimento 
 | Estado global | Zustand (login) e Context API (tema), com LocalStorage | Contextos no React |
 | Dashboard | Recharts + seed com dados gerados por IA | Dashboards |
 | Testes | Vitest + Supertest (API) e Playwright (E2E no navegador) | — |
-| Deploy | Neon (banco), Render (API) e Vercel (front-end) | Deploy de Projetos |
+| Deploy | Vercel (API e front-end) e Neon (banco); o Render da aula também funciona | Deploy de Projetos |
 
 ## Estrutura
 
@@ -57,7 +57,9 @@ TrabalhoFullStack3/
 │   │   ├── services/   iaService.ts (Gemini), prompts.ts, googleAuth.ts
 │   │   ├── middlewares/ verificaToken, verificaPerfil, tratarErros
 │   │   └── utils/      métricas dos projetos, datas e token
-│   └── tests/          49 testes automatizados
+│   ├── scripts/        preparar-banco.mjs (migrations e seed no build da Vercel)
+│   ├── tests/          51 testes automatizados
+│   └── vercel.json     configuração do deploy da API na Vercel
 ├── frontend/           React + Vite
 │   └── src/            pages, components, stores (Zustand), contexts (tema), services (API)
 ├── e2e/                teste ponta a ponta com Playwright
@@ -66,7 +68,7 @@ TrabalhoFullStack3/
 
 ## Como rodar localmente
 
-Pré-requisitos: **Node.js 20+** e **PostgreSQL** (local ou um banco gratuito no [Neon](https://neon.tech)).
+Pré-requisitos: **Node.js 22** (a versão configurada para a Vercel; outras versões recentes funcionam, com um aviso do npm) e **PostgreSQL** (local ou um banco gratuito no [Neon](https://neon.tech)).
 
 ### 1. Back-end
 
@@ -171,6 +173,7 @@ Resultados e problemas encontrados: [docs/TESTES.md](docs/TESTES.md).
 
 | Método | Rota | Acesso |
 |---|---|---|
+| GET | `/`, `/saude` | público (situação da API e diagnóstico do deploy) |
 | POST | `/login` | público |
 | POST | `/auth/google` | público (login social) |
 | POST | `/usuarios` | público (cadastro) |

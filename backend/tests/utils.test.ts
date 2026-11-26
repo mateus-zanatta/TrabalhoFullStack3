@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { chaveMes, formatarData, hojeBrasil } from '../src/utils/datas'
-import { calcularMetricasProjeto } from '../src/utils/metricas'
+import { chaveMes, formatarData, hojeBrasil } from '../src/utils/datas.js'
+import { calcularMetricasProjeto } from '../src/utils/metricas.js'
 
 describe('Datas e fuso horário', () => {
   it('"hoje" segue o fuso de Brasília (22h30 do dia 26 = 01h30 UTC do dia 27)', () => {

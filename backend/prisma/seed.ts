@@ -4,14 +4,18 @@
  * de dados, insira diversos registros no seu projeto").
  *
  * Todas as empresas, pessoas e e-mails são fictícios.
- * Executar: npm run db:seed   (ou npx prisma db seed)
+ * Executar: npm run db:seed   (ou npx prisma db seed): apaga os dados e recria tudo.
+ *
+ * Com a opção --se-vazio, só cria os dados se o banco ainda não tiver usuários.
+ * É assim que o build da Vercel usa o seed: roda em todo deploy, mas só preenche
+ * o banco no primeiro, sem apagar o que foi cadastrado depois.
  */
 import 'dotenv/config'
 import bcrypt from 'bcrypt'
 import { PrismaClient, type Metodologia, type Perfil, type Prioridade, type StatusProjeto, type StatusTarefa } from '@prisma/client'
-import { analiseRiscoHeuristica } from '../src/services/iaService'
-import { calcularMetricasProjeto } from '../src/utils/metricas'
-import { hojeBrasil } from '../src/utils/datas'
+import { analiseRiscoHeuristica } from '../src/services/iaService.js'
+import { calcularMetricasProjeto } from '../src/utils/metricas.js'
+import { hojeBrasil } from '../src/utils/datas.js'
 
 const prisma = new PrismaClient()
 
@@ -308,6 +312,14 @@ const STATUS_TAREFA: Record<CodigoStatus, StatusTarefa> = {
 }
 
 async function main() {
+  if (process.argv.includes('--se-vazio')) {
+    const existentes = await prisma.usuario.count()
+    if (existentes > 0) {
+      console.log(`Seed ignorado: o banco já tem dados (${existentes} usuários). Nada foi apagado.`)
+      return
+    }
+  }
+
   console.log('Limpando dados anteriores...')
   await prisma.tarefa.deleteMany()
   await prisma.projeto.deleteMany()

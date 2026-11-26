@@ -6,9 +6,9 @@ import {
   promptSugestaoTarefas,
   type DadosProjetoIA,
   type ResumoPortfolio,
-} from './prompts'
+} from './prompts.js'
 
-export type { DadosProjetoIA, ResumoPortfolio } from './prompts'
+export type { DadosProjetoIA, ResumoPortfolio } from './prompts.js'
 
 /** De onde veio a resposta: do Gemini ou das regras locais (quando a IA não está disponível). */
 export type OrigemIA = 'gemini' | 'heuristica'

@@ -1,11 +1,11 @@
 import { Router } from 'express'
 import { Prioridade, StatusProjeto, StatusTarefa } from '@prisma/client'
-import { prisma } from '../lib/prisma'
-import { verificaToken } from '../middlewares/verificaToken'
-import { verificaPerfil } from '../middlewares/verificaPerfil'
-import { gerarRelatorioExecutivo, type ResumoPortfolio } from '../services/iaService'
-import { calcularMetricasProjeto } from '../utils/metricas'
-import { chaveMes, hojeBrasil } from '../utils/datas'
+import { prisma } from '../lib/prisma.js'
+import { verificaToken } from '../middlewares/verificaToken.js'
+import { verificaPerfil } from '../middlewares/verificaPerfil.js'
+import { gerarRelatorioExecutivo, type ResumoPortfolio } from '../services/iaService.js'
+import { calcularMetricasProjeto } from '../utils/metricas.js'
+import { chaveMes, hojeBrasil } from '../utils/datas.js'
 
 const router = Router()
 
