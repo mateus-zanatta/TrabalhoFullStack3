@@ -1,7 +1,15 @@
 import { toast } from 'sonner'
 import { useAuth } from '../stores/authStore'
 
-export const URL_API = (import.meta.env.VITE_API_URL ?? 'http://localhost:3000').replace(/\/$/, '')
+// Endereço da API, gravado no build (VITE_API_URL). Ganha https:// se faltar e perde
+// a barra final, para evitar os erros de digitação mais comuns.
+function normalizarUrlApi(valor: string | undefined): string {
+  const texto = (valor ?? '').trim().replace(/\/+$/, '')
+  if (!texto) return 'http://localhost:3000'
+  return /^https?:\/\//i.test(texto) ? texto : `https://${texto}`
+}
+
+export const URL_API = normalizarUrlApi(import.meta.env.VITE_API_URL)
 
 export class ErroApi extends Error {
   status: number
@@ -34,9 +42,10 @@ export async function api<T>(caminho: string, metodo: Metodo = 'GET', corpo?: un
       },
       body: corpo === undefined ? undefined : JSON.stringify(corpo),
     })
-  } catch {
+  } catch (erro) {
+    console.error(`Falha ao chamar a API em ${URL_API}${caminho}:`, erro)
     throw new ErroApi(
-      'Não foi possível conectar à API. Confira se o back-end está no ar, se VITE_API_URL aponta para ele e se o endereço deste site está em FRONTEND_URL.',
+      `Não foi possível conectar à API (${URL_API}). Confira se o back-end está no ar, se VITE_API_URL aponta para ele e se o endereço deste site está em FRONTEND_URL.`,
       0,
     )
   }

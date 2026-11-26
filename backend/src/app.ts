@@ -16,11 +16,22 @@ import { loginGoogleConfigurado } from './services/googleAuth.js'
 export const app = express()
 
 // CORS: libera apenas o(s) endereço(s) do front-end informados em FRONTEND_URL.
-// A barra final é removida porque o navegador envia a origem sem ela.
+// O navegador compara a "origem" exata (https://site.vercel.app, sem barra no final),
+// então cada endereço é normalizado: ganha https:// se faltar e perde barra e caminho.
+function normalizarOrigem(valor: string): string | null {
+  const texto = valor.trim()
+  if (!texto) return null
+  try {
+    return new URL(/^https?:\/\//i.test(texto) ? texto : `https://${texto}`).origin
+  } catch {
+    return null
+  }
+}
+
 const origens = (process.env.FRONTEND_URL ?? '')
   .split(',')
-  .map((origem) => origem.trim().replace(/\/$/, ''))
-  .filter(Boolean)
+  .map(normalizarOrigem)
+  .filter((origem): origem is string => origem !== null)
 
 app.use(cors({ origin: origens.length ? origens : true }))
 app.use(express.json({ limit: '1mb' }))

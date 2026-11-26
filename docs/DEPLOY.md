@@ -183,8 +183,8 @@ A nossa API autoriza os endereços que estiverem na variável `FRONTEND_URL`.
 | `/saude` diz que o servidor não respondeu, que recusou a senha ou que o banco não existe | A `DATABASE_URL` aponta para um banco errado ou apagado | Reconecte o banco na aba Storage e faça Redeploy. O erro completo aparece na aba **Logs** do projeto da API |
 | `/saude` diz "sem tabelas" | As migrations não rodaram | Veja o log do build e faça um Redeploy |
 | Build falha com "ERRO: não foi possível preparar o banco" | O banco recusou a conexão | Confira as variáveis do Neon; a causa aparece logo acima no log |
-| Front-end mostra "Não foi possível conectar à API" | `VITE_API_URL` errada, ou o endereço do front-end não está em `FRONTEND_URL` | Corrija a variável e faça Redeploy do projeto em que ela está |
-| Abrir a API pede login da Vercel | Foi usado o endereço de um deploy específico (com código aleatório) | Use o endereço que aparece em **Domains** |
+| Front-end mostra "Não foi possível conectar à API (endereço)" | O endereço entre parênteses é o que o site está chamando. Se for `http://localhost:3000`, a `VITE_API_URL` não existia no build. Se for outro, ele está errado ou é protegido, ou o site não está em `FRONTEND_URL` | Aperte F12 → Console para ver o erro. Corrija `VITE_API_URL` (projeto do front-end) ou `FRONTEND_URL` (projeto da API) e faça Redeploy do projeto em que a variável está |
+| A API pede login da Vercel (teste o endereço numa janela anônima) | Foi usado o endereço de um deploy específico (com código aleatório), que é protegido. Logado na Vercel, você abre normalmente, mas o site não consegue chamar | Use o endereço que aparece em **Domains** |
 | Erro 404 ao recarregar uma página do front-end | Root Directory errada | Confirme `frontend` em *Settings → Build and Deployment* |
 | Logs da API mostram `ERR_MODULE_NOT_FOUND` | Import sem `.js` em código novo | Rode `npm run typecheck` no back-end: ele mostra o arquivo e a linha |
 | Tela diz "Análise feita por regras locais" | `GEMINI_API_KEY` ausente, inválida ou no limite de uso | O aviso na tela diz o motivo; confira a chave no projeto da API |
