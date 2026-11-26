@@ -179,7 +179,8 @@ A nossa API autoriza os endereços que estiverem na variável `FRONTEND_URL`.
 | Sintoma | Causa provável | Solução |
 |---|---|---|
 | Log do build: "AVISO: a variável DATABASE_URL não existe" | Banco ainda não conectado ao projeto da API | Faça o passo 3 e depois um Redeploy |
-| `/saude` diz "sem conexão" | A variável ficou com outro nome (foi usado um *Custom Prefix*) ou o banco foi removido | Em *Settings → Environment Variables*, confira se existe `DATABASE_URL`. Se não existir, reconecte o banco sem prefixo |
+| `/saude` diz "falta a variável DATABASE_URL" | O banco ainda não foi criado e conectado ao projeto da API, foi conectado depois do último deploy ou ganhou um *Custom Prefix* | Em *Settings → Environment Variables* deve existir `DATABASE_URL`. Se não existir, faça o passo 3 (sem prefixo). Depois, Redeploy |
+| `/saude` diz que o servidor não respondeu, que recusou a senha ou que o banco não existe | A `DATABASE_URL` aponta para um banco errado ou apagado | Reconecte o banco na aba Storage e faça Redeploy. O erro completo aparece na aba **Logs** do projeto da API |
 | `/saude` diz "sem tabelas" | As migrations não rodaram | Veja o log do build e faça um Redeploy |
 | Build falha com "ERRO: não foi possível preparar o banco" | O banco recusou a conexão | Confira as variáveis do Neon; a causa aparece logo acima no log |
 | Front-end mostra "Não foi possível conectar à API" | `VITE_API_URL` errada, ou o endereço do front-end não está em `FRONTEND_URL` | Corrija a variável e faça Redeploy do projeto em que ela está |

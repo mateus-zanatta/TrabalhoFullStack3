@@ -1,8 +1,7 @@
 import express from 'express'
 import cors from 'cors'
-import { Prisma } from '@prisma/client'
-
 import { prisma } from './lib/prisma.js'
+import { motivoFalhaBanco } from './utils/diagnostico.js'
 import routesLogin from './routes/login.js'
 import routesAuth from './routes/auth.js'
 import routesUsuarios from './routes/usuarios.js'
@@ -44,10 +43,8 @@ app.get('/saude', async (_req, res) => {
     usuarios = await prisma.usuario.count()
     banco = usuarios ? 'conectado' : 'conectado, mas vazio (rode o seed)'
   } catch (erro) {
-    banco =
-      erro instanceof Prisma.PrismaClientKnownRequestError && erro.code === 'P2021'
-        ? 'conectado, mas sem tabelas (as migrations não rodaram)'
-        : 'sem conexão (confira a variável DATABASE_URL)'
+    banco = motivoFalhaBanco(erro)
+    console.error('[saude] Falha ao consultar o banco:', erro)
   }
   const jwtConfigurado = Boolean(process.env.JWT_KEY?.trim())
   const tudoCerto = banco === 'conectado' && jwtConfigurado
