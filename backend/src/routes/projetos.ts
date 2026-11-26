@@ -59,6 +59,10 @@ router.get('/', async (req, res) => {
     },
   })
 
+  // Ordem de exibição: projetos ativos primeiro; dentro de cada status, o prazo mais próximo
+  const ORDEM_STATUS = { EM_ANDAMENTO: 0, PLANEJAMENTO: 1, PAUSADO: 2, CONCLUIDO: 3, CANCELADO: 4 } as const
+  projetos.sort((a, b) => ORDEM_STATUS[a.status] - ORDEM_STATUS[b.status])
+
   const hoje = hojeBrasil()
   res.json(projetos.map(({ tarefas, ...projeto }) => ({ ...projeto, metricas: calcularMetricasProjeto({ ...projeto, tarefas }, hoje) })))
 })

@@ -365,13 +365,14 @@ export function tarefasModeloPadrao(dados: DadosProjetoIA): TarefaSugerida[] {
     1,
   )
   const fator = limitar(prazoDias / 90, 0.5, 2) // projetos mais longos => tarefas maiores
-  const tecnologias = dados.tecnologias ? ` (${dados.tecnologias})` : ''
 
+  // Modelo genérico: diferente da IA, ele não "entende" o projeto (não sabe, por exemplo,
+  // quais tecnologias são de back-end ou de front-end), por isso os títulos são neutros.
   const modelo: [string, string, number, Prioridade][] = [
     ['Levantamento e refinamento de requisitos', 'Reuniões com o cliente para detalhar requisitos, regras de negócio e critérios de aceite.', 16, 'ALTA'],
     ['Modelagem do banco de dados e arquitetura', 'Definir o modelo de dados, a arquitetura da solução e os padrões do projeto.', 16, 'ALTA'],
     ['Configuração do ambiente e pipeline de CI/CD', 'Criar repositório, ambientes de desenvolvimento/homologação e o deploy automatizado.', 8, 'MEDIA'],
-    [`Desenvolvimento do back-end/API${tecnologias}`, 'Implementar as regras de negócio, rotas da API, autenticação e integrações.', 40, 'ALTA'],
+    ['Desenvolvimento do back-end/API', 'Implementar as regras de negócio, rotas da API, autenticação e integrações.', 40, 'ALTA'],
     ['Desenvolvimento das telas (front-end)', 'Construir as telas, formulários e integração com a API, seguindo o protótipo.', 40, 'ALTA'],
     ['Testes automatizados e de integração', 'Escrever testes das funcionalidades principais e corrigir os defeitos encontrados.', 24, 'MEDIA'],
     ['Homologação com o cliente', 'Apresentar a solução ao cliente, registrar ajustes e obter o aceite formal.', 16, 'MEDIA'],
